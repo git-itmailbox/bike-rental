@@ -29,5 +29,11 @@ pub const EARTH_RADIUS_KM: f64 = 6371.0;
 /// TASK 1: implement it. `f64` has methods: `x.to_radians()`, `x.sin()`,
 /// `x.cos()`, `x.asin()`, `x.sqrt()`, `x.powi(2)`.
 pub fn distance_km(a: &Location, b: &Location) -> f64 {
-    todo!("Task 1: haversine")
+    let dlat = (b.lat - a.lat).to_radians();
+    let dlon = (b.lon - a.lon).to_radians();
+
+    let h = dlat / 2.0;
+    let h = h.sin().powi(2) + a.lat.to_radians().cos() * b.lat.to_radians().cos() * (dlon / 2.0).sin().powi(2);
+
+    2.0 * EARTH_RADIUS_KM * h.sqrt().asin()
 }

@@ -38,7 +38,13 @@ impl BikeStatus {
     ///
     /// TASK 2: implement with a `match`.
     pub fn label(&self) -> &'static str {
-        todo!("Task 2: match on self")
+
+        match self {
+            BikeStatus::Available => "available",
+            BikeStatus::Reserved { .. } => "reserved",
+            BikeStatus::InUse { .. } => "in use",
+            BikeStatus::Maintenance(_) => "maintenance",
+        }
     }
 }
 
